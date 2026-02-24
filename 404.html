@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>WW2 Lernspiel — Weiterleitung</title>
+  <script>
+    // SPA-Fallback: Bei direktem URL-Aufruf zurück zur Startseite
+    const base = window.location.pathname.split('/').slice(0, 2).join('/') + '/';
+    window.location.replace(base);
+  </script>
+</head>
+<body>
+  <p style="font-family:sans-serif;text-align:center;padding:2rem">
+    Wird weitergeleitet…
+  </p>
+</body>
+</html>

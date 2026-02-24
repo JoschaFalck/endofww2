@@ -1,0 +1,122 @@
+/* css/hud.css — In-Game HUD Overlays */
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Kapiteltitel (oben links) */
+#chapter-title {
+  position: absolute;
+  top: 1rem;
+  left: 1.2rem;
+  font-size: 0.9rem;
+  font-family: var(--font-ui);
+  color: rgba(255,255,255,0.85);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  letter-spacing: 0.03em;
+}
+
+/* Fortschrittsbalken (oben rechts) */
+#progress-bar-wrapper {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  width: 120px;
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--color-primary);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+/* Fadenkreuz (Bildschirmmitte) */
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 4px rgba(0,0,0,0.6);
+}
+
+/* Interaktions-Hinweis (unten Mitte) */
+#interact-hint {
+  position: absolute;
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(4px);
+  animation: fadeInHint 0.2s ease;
+}
+
+#interact-hint kbd {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.85rem;
+  font-family: monospace;
+}
+
+@keyframes fadeInHint {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Pointer-Lock-Screen */
+#lock-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+#lock-screen > div {
+  max-width: 480px;
+  padding: 2rem;
+}
+
+#lock-screen p {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  color: #ccc;
+}
+
+#lock-screen p:first-child {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+#btn-lock {
+  margin-top: 1.2rem;
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+}

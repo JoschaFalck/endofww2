@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WW2 Lernspiel — 1943 bis 1945</title>
+  <meta name="description" content="Interaktives Ego-Perspektiv-Lernspiel zum Zweiten Weltkrieg 1943–1945 für die 8. Klasse.">
+
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/hud.css">
+  <link rel="stylesheet" href="./css/quiz.css">
+  <link rel="stylesheet" href="./css/menu.css">
+
+  <!-- Three.js via Importmap — kein Build-Schritt, kein npm -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.163.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.163.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Ebene 0: Three.js Canvas (z-index: 0) -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Ebene 1: In-Game HUD (z-index: 10) -->
+  <div id="hud" class="hidden">
+    <div id="chapter-title"></div>
+    <div id="progress-bar-wrapper">
+      <div id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="interact-hint" class="hidden">
+      <kbd>E</kbd> Infotafel lesen
+    </div>
+  </div>
+
+  <!-- Ebene 2: Infotafel-Modal (z-index: 20) -->
+  <div id="info-overlay" class="hidden" role="dialog" aria-modal="true" aria-label="Historische Information">
+    <button id="info-close" aria-label="Schließen">✕</button>
+    <div id="info-content"></div>
+  </div>
+
+  <!-- Ebene 2: Quiz / Abschlusstest (z-index: 20) -->
+  <div id="quiz-overlay" class="hidden" role="main"></div>
+
+  <!-- Ebene 3: Pointer-Lock-Screen (z-index: 25) -->
+  <div id="lock-screen" class="hidden">
+    <div>
+      <p>Klicke auf den Button, um das Spiel fortzusetzen</p>
+      <p>
+        <strong>WASD</strong> oder Pfeiltasten = Bewegen &nbsp;·&nbsp;
+        <strong>Maus</strong> = Umsehen &nbsp;·&nbsp;
+        <strong>E</strong> = Infotafel lesen &nbsp;·&nbsp;
+        <strong>ESC</strong> = Pause
+      </p>
+      <button id="btn-lock" class="btn btn-primary">Spiel fortsetzen</button>
+    </div>
+  </div>
+
+  <!-- Ebene 4: Hauptmenü (z-index: 30) -->
+  <div id="main-menu">
+    <div id="menu-content">
+      <h1>WW2 Lernspiel</h1>
+      <h2>1943–1945: Die letzten Kriegsjahre</h2>
+
+      <button id="btn-start-new" class="btn btn-primary">Spiel starten</button>
+
+      <hr>
+      <h3>Kapitel auswählen</h3>
+      <div id="chapter-list"></div>
+
+      <p id="final-test-hint">Alle Kapitel abgeschlossen! Die Abschlussprüfung ist jetzt verfügbar.</p>
+      <button id="btn-final-test" class="btn btn-primary" disabled>Abschlussprüfung</button>
+      <br>
+      <button id="btn-reset" class="btn">Fortschritt zurücksetzen</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

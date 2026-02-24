@@ -1,0 +1,94 @@
+/* css/main.css — Reset, Canvas, Basis-Typografie */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg:      #1a1a2e;
+  --color-primary: #c8a050;
+  --color-accent:  #e74c3c;
+  --color-text:    #e8e8e8;
+  --color-muted:   #999;
+  --color-pass:    #27ae60;
+  --color-fail:    #c0392b;
+  --font-main: 'Georgia', 'Times New Roman', serif;
+  --font-ui:   'Segoe UI', 'Arial', sans-serif;
+  --radius:    6px;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+#game-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+/* Allgemeine Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: var(--font-ui);
+  transition: opacity 0.15s, transform 0.1s;
+  user-select: none;
+}
+.btn:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary   { background: var(--color-primary); color: #1a1200; font-weight: bold; }
+.btn-secondary { background: #555; color: #eee; }
+.btn-locked    { background: #333; color: #666; }
+
+.btn-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Utility */
+.hidden { display: none !important; }
+
+/* Mobile-Warnung */
+@media (pointer: coarse), (max-width: 600px) {
+  body::before {
+    content: 'Dieses Spiel benötigt einen Computer mit Tastatur und Maus.';
+    position: fixed;
+    inset: 0;
+    background: #111;
+    color: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    font-size: 1.2rem;
+    z-index: 9999;
+  }
+}
+
+/* Print: Nur Zertifikat sichtbar */
+@media print {
+  #game-canvas, #hud, #lock-screen, .btn-row { display: none !important; }
+  #quiz-overlay { background: white !important; color: black !important; }
+  .certificate { border: 2px solid #333 !important; }
+  .explanations { display: none !important; }
+}
