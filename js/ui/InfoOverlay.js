@@ -24,8 +24,18 @@ export class InfoOverlay {
     if (boardData.image) {
       html += `
         <div class="info-body with-image">
-          <img src="${boardData.image}" alt="${boardData.imageAlt || ''}" class="info-img">
-          <p class="info-text">${boardData.text}</p>
+          <div class="info-img-wrap">
+            <img src="${boardData.image}"
+                 alt="${boardData.imageAlt || ''}"
+                 class="info-img"
+                 loading="eager">
+            ${boardData.imageAlt
+              ? `<span class="info-img-caption">${boardData.imageAlt}</span>`
+              : ''}
+          </div>
+          <div class="info-text-wrap">
+            <p class="info-text">${boardData.text}</p>
+          </div>
         </div>`;
     } else {
       html += `<div class="info-body"><p class="info-text">${boardData.text}</p></div>`;

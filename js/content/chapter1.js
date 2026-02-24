@@ -9,14 +9,14 @@ export const chapter1Content = {
     ch1_board1: {
       title: 'Die Lage vor Stalingrad',
       text: 'Im Sommer 1942 startete die deutsche Wehrmacht die Offensive „Fall Blau" in Richtung Kaukasus und Stalingrad. Die Stadt am Fluss Wolga war ein wichtiges Industrie- und Verkehrszentrum. Außerdem trug sie den Namen Stalins — für Hitler ein Symbol, das er um jeden Preis einnehmen wollte. Bis September 1942 hatten deutsche Truppen weite Teile der Stadt überrannt. Doch der Kampf in den Ruinen wurde zum mörderischen Häuserkampf.',
-      image: null,
-      imageAlt: ''
+      image: './assets/images/ch1/stalingrad_1.jpg',
+      imageAlt: 'Deutsche Soldaten auf einem Panzer im Winterfeldzug vor Stalingrad, 1942'
     },
     ch1_board2: {
       title: 'Operation Uranus: Die Einkesselung',
       text: 'Am 19. November 1942 startete die Rote Armee die Operation Uranus. Sowjetische Verbände griffen von Nord und Süd an und schlossen in nur vier Tagen einen Ring um die deutsche 6. Armee. Über 300.000 Soldaten unter Generalfeldmarschall Friedrich Paulus saßen im sogenannten „Kessel" fest. Hitler verbot jeden Rückzug und erklärte Stalingrad zur „Festung".',
-      image: null,
-      imageAlt: ''
+      image: './assets/images/ch1/stalingrad_2.jpg',
+      imageAlt: 'Sowjetischer Soldat hisst die rote Flagge über dem befreiten Stalingrad, Februar 1943'
     },
     ch1_board3: {
       title: 'Hitlers Befehl: Halten bis zum letzten Mann',

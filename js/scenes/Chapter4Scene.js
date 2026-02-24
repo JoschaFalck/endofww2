@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import { BaseScene } from './BaseScene.js';
 
+const loader = new THREE.TextureLoader();
+
 export class Chapter4Scene extends BaseScene {
   build() {
     const scene = this.threeScene;
@@ -39,12 +41,50 @@ export class Chapter4Scene extends BaseScene {
     // Dokument auf dem Tisch
     this._addDocument();
 
+    // ── Historische Fotos als gerahmte Wandbilder ──
+    // Nürnberger Prozesse — linke Wand, prominent platziert
+    this._addFramedPhoto(
+      './assets/images/ch4/nuernberg.jpg',
+      -10.6, 2.2, -4,
+      3.8, 2.6,
+      Math.PI / 2
+    );
+    // UN-Gründung — rechte Wand
+    this._addFramedPhoto(
+      './assets/images/ch4/uno.jpg',
+      10.6, 2.2, -4,
+      3.8, 2.0,
+      -Math.PI / 2
+    );
+
     // 5 Infotafeln
     this._addInfoBoard(-4,  2,  'ch4_board1',  0.3);
     this._addInfoBoard( 4,  1,  'ch4_board2', -0.3);
     this._addInfoBoard(-4, -5,  'ch4_board3',  0.2);
     this._addInfoBoard( 4, -5,  'ch4_board4', -0.2);
     this._addInfoBoard( 0, -9,  'ch4_board5',  0.0);
+  }
+
+  _addFramedPhoto(imgPath, x, y, z, w, h, rotY = 0) {
+    // Rahmen (etwas größer als das Bild)
+    const frameMat = new THREE.MeshLambertMaterial({ color: 0x3a2510 });
+    const frame = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.18, h + 0.18), frameMat);
+    frame.position.set(x, y, z);
+    frame.rotation.y = rotY;
+    this.threeScene.add(frame);
+
+    // Foto
+    const tex = loader.load(imgPath);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshLambertMaterial({ map: tex, side: THREE.FrontSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    // Minimal vor dem Rahmen (verhindert Z-fighting)
+    const offset = new THREE.Vector3(0, 0, 0.01);
+    offset.applyEuler(new THREE.Euler(0, rotY, 0));
+    mesh.position.set(x + offset.x, y, z + offset.z);
+    mesh.rotation.y = rotY;
+    this.threeScene.add(mesh);
+    return mesh;
   }
 
   _buildRoom() {

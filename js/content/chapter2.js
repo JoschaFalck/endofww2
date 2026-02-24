@@ -9,8 +9,8 @@ export const chapter2Content = {
     ch2_board1: {
       title: 'Operation Overlord: Die Planung',
       text: 'Nach jahrelanger Vorbereitung landeten die Alliierten am 6. Juni 1944 in der Normandie (Frankreich). Fast 156.000 Soldaten aus den USA, Großbritannien, Kanada und weiteren Ländern griffen gleichzeitig an fünf Strandabschnitten an. Über 11.000 Flugzeuge und fast 7.000 Schiffe unterstützten die Aktion. Es war die größte Amphibienoperation der Geschichte.',
-      image: null,
-      imageAlt: ''
+      image: './assets/images/ch2/normandie_1.jpg',
+      imageAlt: 'Luftbild der Landungsstrände in der Normandie mit hunderten alliierten Schiffen, 6. Juni 1944'
     },
     ch2_board2: {
       title: 'Der Atlantikwall',
@@ -21,8 +21,8 @@ export const chapter2Content = {
     ch2_board3: {
       title: 'Omaha Beach: Der blutigste Tag',
       text: 'Am Strandabschnitt „Omaha Beach" erlitten die amerikanischen Truppen die schwersten Verluste des D-Days: über 2.000 Tote und Verwundete an einem einzigen Tag. Deutsche Maschinengewehre und Artillerie mähten die Soldaten nieder, bevor sie den Strand überqueren konnten. Trotz dieser enormen Verluste hielten die Alliierten den Brückenkopf und drangen ins Landesinnere vor.',
-      image: null,
-      imageAlt: ''
+      image: './assets/images/ch2/normandie_2.jpg',
+      imageAlt: 'Alliierte Soldaten waten durch das Wasser auf den Normandie-Strand zu, 6. Juni 1944'
     },
     ch2_board4: {
       title: 'Die strategische Bedeutung',

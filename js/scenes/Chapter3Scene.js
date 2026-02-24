@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import { BaseScene } from './BaseScene.js';
 
+const loader = new THREE.TextureLoader();
+
 export class Chapter3Scene extends BaseScene {
   constructor(camera) {
     super(camera);
@@ -49,6 +51,22 @@ export class Chapter3Scene extends BaseScene {
     // Sowjetische Fahne (animiert)
     this._addFlag(3, 0, -10);
 
+    // ── Historische Fotos als Wandgemälde ──
+    // Foto 1: Zerstörte Berliner Straße — in der Reichstagsfassade eingelassen
+    this._addPhotoWall(
+      './assets/images/ch3/berlin_1.jpg',
+      -5, 3.0, -15.2,   // in der Fassadenwand
+      7, 4.5,
+      0
+    );
+    // Foto 2: Sowjetsoldat vor dem Reichstag — an der linken Seitenwand
+    this._addPhotoWall(
+      './assets/images/ch3/berlin_2.jpg',
+      -12.4, 3.0, -7,
+      5, 4,
+      Math.PI / 2
+    );
+
     // Grenzwände
     this._addBoundary();
 
@@ -60,6 +78,17 @@ export class Chapter3Scene extends BaseScene {
     this._addInfoBoard( 0, -15, 'ch3_board5',  0.0);
 
     this._animatables.push((d) => this._update(d));
+  }
+
+  _addPhotoWall(imgPath, x, y, z, w, h, rotY = 0) {
+    const tex = loader.load(imgPath);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshLambertMaterial({ map: tex, side: THREE.FrontSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    mesh.rotation.y = rotY;
+    this.threeScene.add(mesh);
+    return mesh;
   }
 
   _addReichstagFassade() {

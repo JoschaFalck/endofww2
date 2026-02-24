@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import { BaseScene } from './BaseScene.js';
 
+const loader = new THREE.TextureLoader();
+
 export class Chapter1Scene extends BaseScene {
   constructor(camera) {
     super(camera);
@@ -58,6 +60,22 @@ export class Chapter1Scene extends BaseScene {
     this._addRuin(9, -10, 6, 4, 0.5, 0x554433);
     this._addRuin(8, -16, 7, 3, 0.5, 0x776655);
 
+    // ── Historische Fotos als Wandgemälde ──
+    // Foto 1: Deutsche Panzer im Schnee — große Ruinenwand links
+    this._addPhotoWall(
+      './assets/images/ch1/stalingrad_1.jpg',
+      -8.8, 2.5, -8,   // x, y, z
+      6, 4,              // Breite, Höhe
+      0                  // Rotation Y
+    );
+    // Foto 2: Sowjetsoldat mit roter Flagge — Ruinenwand rechts
+    this._addPhotoWall(
+      './assets/images/ch1/stalingrad_2.jpg',
+      8.8, 2.5, -11,
+      6, 4,
+      Math.PI
+    );
+
     // Trümmer auf der Straße
     this._addBox(1, 0.3, -5, 1.2, 0.6, 0.8, 0x888880, false);
     this._addBox(-1.5, 0.2, -9, 0.8, 0.4, 1.0, 0x999988, false);
@@ -86,6 +104,17 @@ export class Chapter1Scene extends BaseScene {
     // Abgebrochene Ecke
     const fragH = height * 0.4 + Math.random() * height * 0.3;
     this._addBox(x + width * 0.4, fragH / 2, z, width * 0.2, fragH, depth * 1.1, color);
+  }
+
+  _addPhotoWall(imgPath, x, y, z, w, h, rotY = 0) {
+    const tex = loader.load(imgPath);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshLambertMaterial({ map: tex, side: THREE.FrontSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    mesh.rotation.y = rotY;
+    this.threeScene.add(mesh);
+    return mesh;
   }
 
   _addRuinFragment(x, z, w, h, d, color) {

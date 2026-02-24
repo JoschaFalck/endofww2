@@ -27,14 +27,14 @@ export const chapter4Content = {
     ch4_board4: {
       title: 'Die Nürnberger Prozesse (1945–1946)',
       text: 'Führende Nationalsozialisten wurden vor dem Internationalen Militärtribunal in Nürnberg angeklagt — wegen Verbrechen gegen den Frieden, Kriegsverbrechen und Verbrechen gegen die Menschlichkeit. 12 Angeklagte wurden zum Tode verurteilt, darunter Hermann Göring. Die Prozesse setzten einen wichtigen Meilenstein im Völkerrecht: Auch Staatsoberhäupter können für Kriegsverbrechen zur Verantwortung gezogen werden.',
-      image: null,
-      imageAlt: ''
+      image: './assets/images/ch4/nuernberg.jpg',
+      imageAlt: 'Die Angeklagten auf der Anklagebank im Nürnberger Gerichtssaal, 1945/46'
     },
     ch4_board5: {
       title: 'Lehren aus der Geschichte',
       text: 'Aus dem Zweiten Weltkrieg entstanden neue internationale Institutionen: die Vereinten Nationen (1945), die Allgemeine Erklärung der Menschenrechte (1948) und später die Europäische Gemeinschaft — alles mit dem Ziel, zukünftige Kriege und Völkermorde zu verhindern. In Deutschland wurde das Grundgesetz 1949 verabschiedet, das die Würde des Menschen als obersten Wert verankert. „Nie wieder" wurde zum Leitsatz.',
-      image: null,
-      imageAlt: ''
+      image: './assets/images/ch4/uno.jpg',
+      imageAlt: 'Unterzeichnung der UN-Charta bei der Gründungskonferenz der Vereinten Nationen, San Francisco 1945'
     }
   },
 

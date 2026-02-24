@@ -15,8 +15,8 @@ export const chapter3Content = {
     ch3_board2: {
       title: 'Die Sowjets vor Berlin (April 1945)',
       text: 'Ab dem 16. April 1945 begann die Rote Armee mit der Berliner Offensive. Über eine Million sowjetische Soldaten rückten auf die Hauptstadt des Deutschen Reiches vor. Berlin wurde zur Festung erklärt. Hunderttausende Zivilisten flohen oder versteckten sich in Kellern, während die Stadt unter Artilleriebeschuss und Bombardements zu versinken drohte. Hitler befand sich in seinem Führerbunker unter der Reichskanzlei.',
-      image: null,
-      imageAlt: ''
+      image: './assets/images/ch3/berlin_1.jpg',
+      imageAlt: 'Zerstörte Berliner Innenstadt mit sowjetischen Panzern und Artillerie, April/Mai 1945'
     },
     ch3_board3: {
       title: 'Hitlers Tod (30. April 1945)',
@@ -27,8 +27,8 @@ export const chapter3Content = {
     ch3_board4: {
       title: 'Die rote Flagge über dem Reichstag',
       text: 'Am 30. April 1945 hissten sowjetische Soldaten die rote Flagge auf dem Reichstag in Berlin. Das Foto, das dabei entstand, wurde eines der ikonischsten Bilder des Zweiten Weltkriegs. Es symbolisierte den militärischen Zusammenbruch des Dritten Reiches. Am 2. Mai 1945 kapitulierte die Berliner Garnison. Über 300.000 deutsche Soldaten gerieten in Kriegsgefangenschaft.',
-      image: null,
-      imageAlt: ''
+      image: './assets/images/ch3/berlin_2.jpg',
+      imageAlt: 'Sowjetischer Soldat mit roter Flagge vor dem zerstörten Reichstag in Berlin, Mai 1945'
     },
     ch3_board5: {
       title: 'Berlin in Trümmern',

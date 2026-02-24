@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import { BaseScene } from './BaseScene.js';
 
+const loader = new THREE.TextureLoader();
+
 export class Chapter2Scene extends BaseScene {
   build() {
     const scene = this.threeScene;
@@ -62,6 +64,22 @@ export class Chapter2Scene extends BaseScene {
     this._addSandbags(-10, -3);
     this._addSandbags( 5, -4);
 
+    // ── Historische Fotos als großformatige Wandbilder ──
+    // Foto 1: Luftbild der Landungsstrände — Bunker-Rückwand
+    this._addPhotoWall(
+      './assets/images/ch2/normandie_1.jpg',
+      -8, 2.0, -7.9,   // an der Bunker-Rückseite
+      7, 3.5,
+      0
+    );
+    // Foto 2: Soldaten waten ans Ufer — seitlich im Sand, wie ein Mahnmal
+    this._addPhotoWall(
+      './assets/images/ch2/normandie_2.jpg',
+      13.4, 2.0, -7,
+      4.5, 3.5,
+      -Math.PI / 2
+    );
+
     // Boundary
     this._addBoundary();
 
@@ -71,6 +89,17 @@ export class Chapter2Scene extends BaseScene {
     this._addInfoBoard(-6, -7,  'ch2_board3',  0.1);
     this._addInfoBoard( 7, -10, 'ch2_board4', -0.1);
     this._addInfoBoard( 0, -14, 'ch2_board5',  0.0);
+  }
+
+  _addPhotoWall(imgPath, x, y, z, w, h, rotY = 0) {
+    const tex = loader.load(imgPath);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshLambertMaterial({ map: tex, side: THREE.FrontSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    mesh.rotation.y = rotY;
+    this.threeScene.add(mesh);
+    return mesh;
   }
 
   _addBunker(x, z) {
